@@ -57,7 +57,6 @@ If you create multiple HTML files as part of your report, you will need to use K
         # output is in the form [{ 'path': '/path/to/the/rendered/file' }]
         html_links.append(output[0].path)
 
-
     index_file = kr.render_template({
         'template_file': os.path.join(self.scratch, 'templates', 'index_template.tt'),
         'output_file': os.path.join(self.scratch, 'html_files, 'index.html'),
