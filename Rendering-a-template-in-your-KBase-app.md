@@ -11,18 +11,17 @@ Sample code:
 from installed_clients.KBaseReportClient import KBaseReport
 
     # somewhere in your code
-
     kr = KBaseReport(self.callback_url)
 
     # Rendering a single report
-
     template_data = {
         'page_title': 'My KBase Report',
         'tool_output': { ... },
         'list_of_stuff': [ ... ],
     }
 
-    # render a template file (in the scratch directory so can be accessed by the KBaseReport app)
+    # copy your template to the scratch directory so the KBaseReport app can access it
+    # render a template file as part of a KBase extended report:
     report_output = kr.create_extended_report({
         'template': {
             'template_file': os.path.join(self.scratch, 'templates', 'report_template.tt'),
@@ -39,7 +38,7 @@ Note that you cannot use the `direct_html` or `html_links`/`direct_html_link_ind
 
 If you create multiple HTML files as part of your report, you will need to use KBaseReport's `render_template` function. 
 
-
+``` python
 
     # Rendering a set of templates
     data = {
@@ -49,12 +48,13 @@ If you create multiple HTML files as part of your report, you will need to use K
     }
 
     html_links = []
-    for item in some_list_of_items:
+    for item, item_data in data.items():
         output = kr.render_template({
-            'template_file': os.path.join(self.scratch, 'templates', 'report_template.tt'),
-            'template_data_json': json.loads(data[item]),
+            'template_file': os.path.join(self.scratch, 'templates', 'item_report_template.tt'),
+            'template_data_json': json.loads(item_data),
             'output_file': os.path.join(self.scratch, 'html_files', item + '.html'),
         })
+        # output is in the form [{ 'path': '/path/to/the/rendered/file' }]
         html_links.append(output[0].path)
 
 
@@ -62,12 +62,16 @@ If you create multiple HTML files as part of your report, you will need to use K
         'template_file': os.path.join(self.scratch, 'templates', 'index_template.tt'),
         'output_file': os.path.join(self.scratch, 'html_files, 'index.html'),
     })
-    html_links.prepend(index_file[0].path)
+    # ensure this is the file shown in the report section of the narrative
+    html_links.prepend(index_file[0].path) 
 
     # create the extended report
-    kr.create_extended_report({
+    ext_report = kr.create_extended_report({
         'html_links': html_links,
         'direct_html_link_index': 0,
-        'workspace_name': params['workspace_name'],
-        ... (etc.)
+        'workspace_id': params['workspace_id'],
     })
+    return {
+        'report_name': ext_report['name'],
+        'report_ref':  ext_report['ref'],
+    }
