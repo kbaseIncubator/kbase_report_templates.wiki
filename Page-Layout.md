@@ -3,7 +3,7 @@ The template `views/inc/page_wrapper.tt` provides a standard look and feel (i.e.
 Templates are written using [Template Toolkit](http://www.template-toolkit.org), a templating library available in both [python](https://github.com/lmr/Template-Toolkit-Python) and perl. Comprehensive documentation for the perl version is [available
 online](http://www.template-toolkit.org/docs/manual/index.html) and is easier to access
 than looking up methods in the [python
-version](https://github.com/lmr/Template-Toolkit-Python). In particular, the manual pages on [template syntax](http://www.template-toolkit.org/docs/manual/Syntax.html) and [directives](http://www.template-toolkit.org/docs/manual/Directives.html), and the [methods for manipulating data structures)[http://www.template-toolkit.org/docs/manual/VMethods.html] will be useful.
+version](https://github.com/lmr/Template-Toolkit-Python). In particular, the manual pages on [template syntax](http://www.template-toolkit.org/docs/manual/Syntax.html) and [directives](http://www.template-toolkit.org/docs/manual/Directives.html), and the [methods for manipulating data structures](http://www.template-toolkit.org/docs/manual/VMethods.html) will be useful.
 
 ## Standard Page Layout
 
