@@ -4,6 +4,8 @@ Welcome to the kbase_report_templates wiki!
 
 This repository contains templates for generating KBase HTML reports.
 
+Templated reports require [KBaseReport v3.1.0](https://github.com/kbaseapps/KBaseReport) or later; please ensure that the environment you are developing in (appdev / CI / production, etc.) has this version of the KBaseReport service available.
+
 Reports are generated using [Template Toolkit](http://www.template-toolkit.org), a templating library available in both [python](https://github.com/lmr/Template-Toolkit-Python) and perl. Comprehensive documentation for the perl version is [available
 online](http://www.template-toolkit.org/docs/manual/index.html) and is easier to access
 than looking up methods in the [python
