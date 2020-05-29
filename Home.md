@@ -13,4 +13,8 @@ version](https://github.com/lmr/Template-Toolkit-Python).
 
 Data are presented using [DataTables](https://datatables.net), a javascript library for creating flexible, customisable tables. DataTables is very customisable (and can hence be very confusing) so these templates use some sensible defaults. You can customise your tables further if you wish.
 
+## Example App
+
+See [Templatomatic](https://github.com/ialarmedalien/Templatomatic) for examples of how to use templates in a KBase app. It can be found on CI and AppDev by searching the apps with the 'dev' tag for `templatomatic`.
+
 See the navigation options on the right for topics of interest.
