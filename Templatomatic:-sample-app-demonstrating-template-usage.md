@@ -16,8 +16,8 @@ Whatever method of supplying data is used, a list of table columns in DataTables
 
 As `Templatomatic` illustrates, there are many ways to display the same data using templates and DataTables. Which one you use is up to you, although your dataset may make some options more advisable than others.
 
-* If your app already generates TSV, CSV, or JSON, you can display the data as a table by supplying a list of columns to display.
+* If your app already generates TSV, CSV, or JSON, you can display the data as a table by supplying a list of columns to display; see `create_report_in_directory` for examples of tables created with TSV and JSON data. The template needs to be rendered first and the resulting file, along with the TSV/CSV/JSON file, provided to `KBaseReport.create_extended_report` as a directory.
 
-* If you have a python data structure, you can convert it into a list of dictionaries (JSON objects) or a list of lists; each list item is a row in the table.
+* If you have a python data structure, you can convert it into a list of dictionaries (in JSON terms, an array of objects) or a list of lists (an array of arrays); each list item is a row in the table. The template can be rendered directly by `KBaseReport.create_extended_report`.
 
 * For datasets over 5,000 rows, DataTables operates more efficiently on externally-sourced data, i.e. data in a TSV/CSV/JSON file.
