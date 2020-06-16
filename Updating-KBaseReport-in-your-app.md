@@ -9,5 +9,5 @@ kb-sdk install -t dev KBaseReport
 Within your code, instantiate the client with the `service_ver` argument:
 
 ``` py
-self.reporter = KBaseReport(self.callback_url, service_ver='dev')
+report_client = KBaseReport(callback_url, service_ver='dev')
 ```
