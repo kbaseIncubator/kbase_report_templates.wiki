@@ -4,6 +4,8 @@ Template rendering and report generation code can be found in [lib/Templatomatic
 
 Templatomatic is available on [CI](https://ci.kbase.us/#catalog/apps/Templatomatic/run_Templatomatic) and [AppDev](https://appdev.kbase.us/#catalog/apps/Templatomatic/run_Templatomatic) under the 'dev' (D) and 'beta' (B) tags, and you can examine its output by running it in a narrative.
 
+Note that the KBaseReport client in `lib/installed_clients` has been [updated to v3.1.0](https://github.com/kbaseIncubator/kbase_report_templates/wiki/Updating-KBaseReport-in-your-app).
+
 ## Tables in Templatomatic
 
 Table data should be structured either as an array of arrays (a list of lists), where each sub-array represents a line in the table, or an array of objects (a list of dicts), with each object (dict) representing a table row. DataTables.js can then convert this data into a beautifully-formatted HTML structure. 
