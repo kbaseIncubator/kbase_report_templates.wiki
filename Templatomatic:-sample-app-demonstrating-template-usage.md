@@ -10,6 +10,8 @@ Table data should be structured either as an array of arrays (a list of lists), 
 
 The methods `standalone_report_array_of_arrays` and `standalone_report_array_of_objects` demonstrate populating a table using data included as template variables. `create_report_in_directory` creates a report that runs off a JSON or TSV file in the same output directory as the report.
 
+Whatever method of supplying data is used, a list of table columns in DataTables-compliant format must be supplied to ensure that the table is created correctly.
+
 ## File formats, JSON dumps, inline data... what do I use?
 
 As `Templatomatic` illustrates, there are many ways to display the same data using templates and DataTables. Which one you use is up to you, although your dataset may make some options more advisable than others.
